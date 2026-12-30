@@ -1,0 +1,499 @@
+/* ── Roamy Vibes Customer Portal | My Wishlist (Phase 5C + 9B) ──────── */
+
+.wishlistPage {
+  min-height: 100%;
+  background: var(--sand, #f5f3ec);
+  color: var(--text, #0b3049);
+  font-family: var(--font-body, "Inter", system-ui, sans-serif);
+  padding-bottom: 76px;
+}
+
+:global([data-theme="dark"]) .wishlistPage {
+  background: var(--bg, #071520);
+  color: var(--text, #f0f6f9);
+}
+
+.wishlistPage a:focus-visible,
+.wishlistPage button:focus-visible {
+  outline: 2px solid var(--coral, #f2674a);
+  outline-offset: 2px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── A. Premium Wishlist Hero ─────────────────────────────────────────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--navy, #0b3049) 0%, #0d3b56 54%, #0c5464 100%);
+  color: #ffffff;
+  padding: 52px 0 64px;
+  border-bottom: 1px solid rgba(217, 181, 109, 0.28);
+}
+
+.heroGlowLeft {
+  position: absolute;
+  top: -85px;
+  left: -60px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 181, 109, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.heroGlowRight {
+  position: absolute;
+  bottom: -100px;
+  right: -40px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 158, 173, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.heroPattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  animation: fadeUp 0.45s var(--ease-out, ease) both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: var(--radius-full, 9999px);
+  border: 1px solid rgba(217, 181, 109, 0.48);
+  background: rgba(11, 48, 73, 0.65);
+  color: var(--gold, #d9b56d);
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.badgeHeart {
+  color: var(--coral, #f2674a);
+}
+
+.title {
+  margin: 0 0 10px;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  color: #ffffff;
+}
+
+.titleAccent {
+  color: var(--gold, #d9b56d);
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 620px;
+  font-size: 0.99rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.heroMetaCol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.savedCountCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: var(--radius-lg, 16px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(217, 181, 109, 0.36);
+  backdrop-filter: blur(10px);
+}
+
+.savedCountIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: rgba(242, 103, 74, 0.22);
+  color: #ff9a85;
+}
+
+.savedCountValue {
+  display: block;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.savedCountLabel {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Main Container & Tabs ────────────────────────────────────────────── */
+.mainWrap {
+  max-width: 1200px;
+  margin: -24px auto 0;
+  padding: 0 24px;
+  position: relative;
+  z-index: 3;
+}
+
+.controlsBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(11, 48, 73, 0.1);
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  box-shadow: 0 14px 30px -22px rgba(11, 48, 73, 0.28);
+  animation: fadeUp 0.5s var(--ease-out, ease) 0.06s both;
+}
+
+.tabsRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tabBtn {
+  background: #faf8f3;
+  border: 1.5px solid var(--border, #cbd5dc);
+  color: var(--navy, #0b3049);
+  padding: 8px 16px;
+  border-radius: var(--radius-full, 9999px);
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast, 150ms ease);
+}
+
+.tabBtn:hover {
+  border-color: var(--teal, #0e9ead);
+  color: var(--teal, #0e9ead);
+}
+
+.tabBtnActive {
+  background: linear-gradient(135deg, var(--teal, #0e9ead) 0%, #16b8c8 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(14, 158, 173, 0.35);
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--teal, #0e9ead);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.exploreLink:hover {
+  background: rgba(14, 158, 173, 0.1);
+  transform: translateX(2px);
+}
+
+/* ── Sections & Grids ─────────────────────────────────────────────────── */
+.sectionBlock {
+  margin-bottom: 42px;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--navy, #0b3049);
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 158, 173, 0.12);
+  color: var(--teal, #0e9ead);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.savedCardItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: cardEnter 0.48s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.removeBar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 4px;
+}
+
+.removeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(242, 103, 74, 0.3);
+  color: #c2410c;
+  border-radius: var(--radius-full, 9999px);
+  padding: 6px 14px;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.removeBtn:hover {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #dc2626;
+  transform: translateY(-1px);
+}
+
+.removeBtn:active {
+  transform: scale(0.97);
+}
+
+/* ── State & Empty Wishlist Card ──────────────────────────────────────── */
+.stateCard,
+.emptyCard {
+  text-align: center;
+  padding: 58px 28px;
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(11, 48, 73, 0.1);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px -24px rgba(11, 48, 73, 0.25);
+  animation: fadeUp 0.5s var(--ease-out, ease) both;
+}
+
+.emptyCard {
+  max-width: 580px;
+  margin: 12px auto 0;
+}
+
+.emptyIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(242, 103, 74, 0.14), rgba(217, 181, 109, 0.24));
+  color: var(--coral, #f2674a);
+}
+
+.emptyTitle {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--navy, #0b3049);
+  margin: 0 0 8px;
+}
+
+.emptyText {
+  font-size: 0.96rem;
+  color: var(--text-secondary, #5a6872);
+  margin: 0 0 26px;
+  line-height: 1.62;
+}
+
+.emptyActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── Dark Theme Support ───────────────────────────────────────────────── */
+:global([data-theme="dark"]) .controlsBar,
+:global([data-theme="dark"]) .stateCard,
+:global([data-theme="dark"]) .emptyCard {
+  background: #0f293d;
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: 0 22px 44px -24px rgba(0, 0, 0, 0.65);
+}
+
+:global([data-theme="dark"]) .tabBtn {
+  background: #071926;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #cbd5e1;
+}
+
+:global([data-theme="dark"]) .tabBtn:hover {
+  border-color: #1cc2d4;
+  color: #1cc2d4;
+}
+
+:global([data-theme="dark"]) .sectionTitle,
+:global([data-theme="dark"]) .emptyTitle {
+  color: #f8fafc;
+}
+
+:global([data-theme="dark"]) .emptyText {
+  color: #cbd5e1;
+}
+
+:global([data-theme="dark"]) .sectionIcon {
+  background: rgba(14, 158, 173, 0.22);
+  color: #6ce5f2;
+}
+
+:global([data-theme="dark"]) .removeBtn {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+:global([data-theme="dark"]) .removeBtn:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+/* ── Responsive Breakpoints (1024px, 768px, 640px) ────────────────────── */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 40px 0 50px;
+  }
+
+  .heroInner,
+  .mainWrap {
+    padding: 0 16px;
+  }
+
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .controlsBar {
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+
+  .tabsRow {
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    max-width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .tabBtn {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    font-size: 0.83rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .emptyCard {
+    padding: 40px 20px;
+    border-radius: 18px;
+  }
+}
+
+/* ── Reduced Motion Support ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .heroInner,
+  .controlsBar,
+  .savedCardItem,
+  .stateCard,
+  .emptyCard {
+    animation: none !important;
+  }
+
+  .tabBtn,
+  .exploreLink,
+  .removeBtn {
+    transition: none !important;
+  }
+}

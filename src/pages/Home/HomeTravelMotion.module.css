@@ -1,0 +1,578 @@
+/* ── Roamy Vibes Luxury Travel Motion System (Phase 4H + 4I) ──────────── */
+
+/* ── 1. Hero Sky & Flight Layer ──────────────────────────────────────── */
+.heroTravelLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.skyAtmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 45% at 22% 18%, rgba(255, 255, 255, 0.65), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 78% 24%, rgba(28, 194, 212, 0.18), transparent 70%);
+}
+
+:global([data-theme="dark"]) .skyAtmosphere {
+  background:
+    radial-gradient(ellipse 60% 40% at 22% 18%, rgba(28, 194, 212, 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 78% 24%, rgba(217, 181, 109, 0.14), transparent 70%);
+}
+
+/* Drifting Clouds at Varying Speeds */
+.cloud {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.82);
+  filter: drop-shadow(0 6px 14px rgba(14, 158, 173, 0.14));
+  will-change: transform;
+}
+
+:global([data-theme="dark"]) .cloud {
+  color: rgba(180, 232, 240, 0.1);
+  filter: none;
+}
+
+.cloudOne {
+  top: 9%;
+  left: -14%;
+  width: 170px;
+  animation: cloudDriftRight 52s linear infinite;
+}
+
+.cloudTwo {
+  top: 22%;
+  left: -18%;
+  width: 220px;
+  opacity: 0.72;
+  animation: cloudDriftRight 68s linear infinite -24s;
+}
+
+.cloudThree {
+  top: 15%;
+  right: -15%;
+  width: 145px;
+  opacity: 0.6;
+  animation: cloudDriftLeft 44s linear infinite -12s;
+}
+
+@keyframes cloudDriftRight {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(132vw); }
+}
+
+@keyframes cloudDriftLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-132vw); }
+}
+
+/* Subtle Twinkling Travel Particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(28, 194, 212, 0.25) 70%,
+    transparent 100%
+  );
+  animation: particleFloat 6s ease-in-out infinite alternate;
+}
+
+:global([data-theme="dark"]) .particle {
+  background: radial-gradient(
+    circle,
+    rgba(217, 181, 109, 0.92) 0%,
+    rgba(28, 194, 212, 0.35) 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(217, 181, 109, 0.65);
+}
+
+.p1 { width: 5px; height: 5px; top: 14%; left: 12%; animation-delay: 0s; }
+.p2 { width: 4px; height: 4px; top: 28%; left: 24%; animation-delay: 1.4s; }
+.p3 { width: 6px; height: 6px; top: 18%; right: 20%; animation-delay: 0.8s; }
+.p4 { width: 4px; height: 4px; top: 34%; right: 11%; animation-delay: 2.3s; }
+.p5 { width: 5px; height: 5px; top: 46%; left: 7%; animation-delay: 3.1s; }
+.p6 { width: 4px; height: 4px; top: 52%; right: 8%; animation-delay: 1.9s; }
+.p7 { width: 5px; height: 5px; top: 10%; left: 52%; animation-delay: 2.7s; }
+.p8 { width: 4px; height: 4px; top: 38%; left: 82%; animation-delay: 0.5s; }
+
+@keyframes particleFloat {
+  0% { opacity: 0.22; transform: translateY(0) scale(0.9); }
+  50% { opacity: 0.72; transform: translateY(-8px) scale(1.15); }
+  100% { opacity: 0.3; transform: translateY(2px) scale(0.95); }
+}
+
+/* Floating Destination Location Pins */
+.floatingPin {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #0b8795;
+  opacity: 0.78;
+  animation: pinBob 5.8s ease-in-out infinite;
+}
+
+:global([data-theme="dark"]) .floatingPin {
+  color: var(--gold, #d9b56d);
+  opacity: 0.72;
+  filter: drop-shadow(0 0 8px rgba(217, 181, 109, 0.45));
+}
+
+.pinPulse {
+  width: 14px;
+  height: 5px;
+  margin-top: -2px;
+  border-radius: 50%;
+  border: 1px solid rgba(28, 194, 212, 0.55);
+  animation: pinRipple 2.8s ease-out infinite;
+}
+
+.pinLeft {
+  top: 25%;
+  left: 6%;
+  animation-delay: 0s;
+}
+
+.pinRightUpper {
+  top: 19%;
+  right: 8%;
+  color: #44d7e8;
+  animation-delay: 1.8s;
+}
+
+.pinRightLower {
+  top: 52%;
+  right: 5%;
+  animation-delay: 3.1s;
+}
+
+@keyframes pinBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes pinRipple {
+  0% { transform: scale(0.75); opacity: 0.85; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* Flight Arc & Left-to-Right Airplane Aligned to Quadratic Curve (M 0 108 Q 720 12 1440 96) */
+.flightCorridor {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  right: 0;
+  height: 170px;
+}
+
+.flightArcSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.flightTrailPath {
+  fill: none;
+  stroke: rgba(11, 107, 128, 0.42);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 9;
+  animation: dashFlow 18s linear infinite;
+}
+
+:global([data-theme="dark"]) .flightTrailPath {
+  stroke: rgba(217, 181, 109, 0.48);
+}
+
+@keyframes dashFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -180; }
+}
+
+.airplaneMover {
+  position: absolute;
+  left: -4%;
+  top: 63%;
+  color: #0b4c63;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  filter: drop-shadow(0 4px 10px rgba(11, 48, 73, 0.24));
+  animation: planeCruise 22s linear infinite;
+  will-change: left, top, transform, opacity;
+}
+
+:global([data-theme="dark"]) .airplaneMover {
+  color: #e0f7fa;
+  filter: drop-shadow(0 4px 14px rgba(28, 194, 212, 0.6));
+}
+
+@keyframes planeCruise {
+  0% {
+    left: -3%;
+    top: 64%;
+    transform: translate(-50%, -50%) rotate(-7.5deg) scale(0.92);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.96;
+  }
+  25% {
+    left: 25%;
+    top: 42.6%;
+    transform: translate(-50%, -50%) rotate(-4.2deg) scale(0.97);
+    opacity: 0.98;
+  }
+  50% {
+    left: 50%;
+    top: 33.8%;
+    transform: translate(-50%, -50%) rotate(-0.3deg) scale(1);
+    opacity: 1;
+  }
+  75% {
+    left: 75%;
+    top: 38.5%;
+    transform: translate(-50%, -50%) rotate(3.6deg) scale(0.97);
+    opacity: 0.98;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    left: 104%;
+    top: 56.5%;
+    transform: translate(-50%, -50%) rotate(7deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* ── 2. Wizard Route Ribbon (Viewport Entry Triggered) ───────────────── */
+.wizardRibbonWrap {
+  position: relative;
+  max-width: 680px;
+  height: 34px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.wizardRibbonSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wizardRouteTrack {
+  fill: none;
+  stroke: rgba(14, 158, 173, 0.2);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+.wizardRouteActive {
+  fill: none;
+  stroke: url(#rvWizardGrad);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 680;
+  stroke-dashoffset: 680;
+  transition: stroke-dashoffset 1.35s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.wizardRibbonVisible .wizardRouteActive {
+  stroke-dashoffset: 0;
+}
+
+.wizardPinAnchor {
+  transform-origin: 12px 14px;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.8);
+  transition: opacity 0.5s ease 0.55s, transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s;
+}
+
+.wizardRibbonVisible .wizardPinAnchor {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ── 3. Between-Section Scenic Vehicle Transition Bands ──────────────── */
+.transitionBand {
+  position: relative;
+  width: 100%;
+  height: 72px;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  border-top: 1px solid rgba(11, 48, 73, 0.06);
+  border-bottom: 1px solid rgba(11, 48, 73, 0.06);
+}
+
+.transitionCarBand {
+  background: linear-gradient(180deg, #f5f3ec 0%, #f8fafb 55%, #ffffff 100%);
+}
+
+.transitionBusBand {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f8f6 50%, #f5f3ec 100%);
+}
+
+.transitionMotoBand {
+  background: linear-gradient(180deg, #f5f3ec 0%, #faf8f2 55%, #fcfbf9 100%);
+}
+
+:global([data-theme="dark"]) .transitionBand {
+  border-top-color: rgba(255, 255, 255, 0.05);
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+:global([data-theme="dark"]) .transitionCarBand {
+  background: linear-gradient(180deg, #091e2c 0%, #0a202e 55%, #0b1f2c 100%);
+}
+
+:global([data-theme="dark"]) .transitionBusBand {
+  background: linear-gradient(180deg, #0b1f2c 0%, #0d2434 50%, #10293a 100%);
+}
+
+:global([data-theme="dark"]) .transitionMotoBand {
+  background: linear-gradient(180deg, #10293a 0%, #0d2231 55%, #0a1d2a 100%);
+}
+
+.milestoneMarker {
+  position: absolute;
+  bottom: 22px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold, #d9b56d);
+  box-shadow: 0 0 0 4px rgba(217, 181, 109, 0.18);
+  opacity: 0.72;
+}
+
+.markerLeft { left: 8%; }
+.markerRight { right: 8%; background: var(--teal, #0e9ead); box-shadow: 0 0 0 4px rgba(14, 158, 173, 0.18); }
+
+.roadSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.roadShoulderCurve {
+  fill: none;
+  stroke: rgba(11, 48, 73, 0.14);
+  stroke-width: 2;
+}
+
+.roadDashCurveSection {
+  fill: none;
+  stroke: rgba(14, 158, 173, 0.45);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 10;
+  animation: dashFlow 20s linear infinite;
+}
+
+:global([data-theme="dark"]) .roadShoulderCurve {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+:global([data-theme="dark"]) .roadDashCurveSection {
+  stroke: rgba(217, 181, 109, 0.44);
+}
+
+:global([data-theme="dark"]) .transitionBand svg path[fill="#0b3049"] {
+  fill: #154566;
+  stroke: #34d8ea;
+}
+
+/* Wheel rotation matching left-to-right forward velocity */
+.wheelSpin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelRotate 0.75s linear infinite;
+}
+
+@keyframes wheelRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Car transition (after Popular Packages) — smooth ease cruise left-to-right */
+.carMover {
+  position: absolute;
+  bottom: 18px;
+  left: -6%;
+  transform: translateX(-50%);
+  animation: carCruise 22s cubic-bezier(0.35, 0.05, 0.65, 0.95) infinite;
+  will-change: left, opacity;
+}
+
+@keyframes carCruise {
+  0% {
+    left: -5%;
+    opacity: 0;
+  }
+  8% { opacity: 0.96; }
+  92% { opacity: 0.96; }
+  100% {
+    left: 106%;
+    opacity: 0;
+  }
+}
+
+/* Tourist Bus transition (after Group Tours) — follows curved path M 0 54 Q 720 26 1440 54 */
+.busMover {
+  position: absolute;
+  bottom: 14px;
+  left: -6%;
+  transform: translate(-50%, 0) rotate(-2deg);
+  animation: busCruise 26s linear infinite -6s;
+  will-change: left, bottom, transform, opacity;
+}
+
+@keyframes busCruise {
+  0% {
+    left: -5%;
+    bottom: 14px;
+    transform: translate(-50%, 0) rotate(-2.2deg);
+    opacity: 0;
+  }
+  8% { opacity: 0.96; }
+  25% {
+    left: 25%;
+    bottom: 24px;
+    transform: translate(-50%, 0) rotate(-1.2deg);
+    opacity: 1;
+  }
+  50% {
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 0) rotate(0deg);
+    opacity: 1;
+  }
+  75% {
+    left: 75%;
+    bottom: 24px;
+    transform: translate(-50%, 0) rotate(1.2deg);
+    opacity: 1;
+  }
+  92% { opacity: 0.94; }
+  100% {
+    left: 106%;
+    bottom: 14px;
+    transform: translate(-50%, 0) rotate(2.2deg);
+    opacity: 0;
+  }
+}
+
+/* Motorcycle transition (after Trending Tours) — follows sine curve M 0 52 Q 360 36 720 48 T 1440 50 */
+.motoMover {
+  position: absolute;
+  bottom: 14px;
+  left: -5%;
+  transform: translate(-50%, 0) rotate(-2deg);
+  animation: motoCruise 20s linear infinite -3s;
+  will-change: left, bottom, transform, opacity;
+}
+
+@keyframes motoCruise {
+  0% {
+    left: -5%;
+    bottom: 15px;
+    transform: translate(-50%, 0) rotate(-2.2deg);
+    opacity: 0;
+  }
+  8% { opacity: 0.96; }
+  25% {
+    left: 25%;
+    bottom: 24px;
+    transform: translate(-50%, 0) rotate(-0.6deg);
+    opacity: 1;
+  }
+  50% {
+    left: 50%;
+    bottom: 19px;
+    transform: translate(-50%, 0) rotate(1.8deg);
+    opacity: 1;
+  }
+  75% {
+    left: 75%;
+    bottom: 25px;
+    transform: translate(-50%, 0) rotate(-1.2deg);
+    opacity: 1;
+  }
+  92% { opacity: 0.94; }
+  100% {
+    left: 106%;
+    bottom: 17px;
+    transform: translate(-50%, 0) rotate(1.2deg);
+    opacity: 0;
+  }
+}
+
+/* ── 4. Mobile & Responsive Refinement ───────────────────────────────── */
+@media (max-width: 768px) {
+  .cloudTwo,
+  .cloudThree,
+  .floatingPin,
+  .particle {
+    display: none;
+  }
+
+  .flightCorridor {
+    top: 2%;
+    height: 110px;
+  }
+
+  .transitionBand {
+    height: 60px;
+  }
+}
+
+/* ── 5. Strict Accessibility: Prefers Reduced Motion ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .particle,
+  .floatingPin,
+  .pinPulse,
+  .flightTrailPath,
+  .airplaneMover,
+  .roadDashCurveSection,
+  .wheelSpin,
+  .busMover,
+  .carMover,
+  .motoMover {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .airplaneMover {
+    left: 78%;
+    top: 40%;
+    opacity: 0.85;
+    transform: translate(-50%, -50%) rotate(4deg);
+  }
+
+  .carMover,
+  .busMover,
+  .motoMover {
+    left: 50%;
+    bottom: 18px;
+    opacity: 0.85;
+    transform: translate(-50%, 0);
+  }
+
+  .wizardRouteActive {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .wizardPinAnchor {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

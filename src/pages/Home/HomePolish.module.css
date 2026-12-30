@@ -1,0 +1,87 @@
+/* ── Roamy Vibes Home Page Polish & Layout Rhythm (Phase 4G + 4H) ────── */
+
+.wizardSection {
+  padding: 68px 0 76px;
+  background: var(--bg, #fcfbf9);
+  scroll-margin-top: 90px;
+  position: relative;
+  overflow: hidden;
+}
+
+.wizardSection::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 158, 173, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+:global([data-theme="dark"]) .wizardSection {
+  background: var(--bg, #071927);
+}
+
+.packagesSection {
+  padding: 72px 0 84px;
+  background: var(--surface-alt, #f5f3ec);
+  border-top: 1px solid var(--border-subtle, #edf2f5);
+  border-bottom: 1px solid var(--border-subtle, #edf2f5);
+  position: relative;
+  overflow: hidden;
+}
+
+.packagesSection::after {
+  content: "";
+  position: absolute;
+  bottom: -140px;
+  left: -100px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 181, 109, 0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+:global([data-theme="dark"]) .packagesSection {
+  background: #091e2c;
+  border-top-color: rgba(255, 255, 255, 0.06);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Lightweight Scroll-Reveal Animations ────────────────────────────── */
+.revealBlock {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform 0.65s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Responsive Viewports ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .wizardSection {
+    padding: 48px 0 56px;
+    scroll-margin-top: 75px;
+  }
+  .packagesSection {
+    padding: 52px 0 60px;
+  }
+}
+
+/* ── Reduced Motion ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .revealBlock {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

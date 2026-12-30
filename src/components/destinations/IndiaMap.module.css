@@ -1,0 +1,210 @@
+/* ── India Map Container ─────────────────────────────────── */
+.mapCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 14px);
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.mapHeader {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mapTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.mapSubtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mapSvgWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.svgMap {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  overflow: visible;
+}
+
+/* ── State Path Styling ──────────────────────────────────── */
+.statePath {
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: fill 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              stroke 0.2s ease,
+              stroke-width 0.2s ease,
+              filter 0.2s ease,
+              transform 0.2s ease;
+  cursor: pointer;
+  outline: none;
+}
+
+/* 1. States with packages (> 0) */
+.stateWithPackages {
+  fill: rgba(0, 168, 168, 0.18);
+  stroke: var(--primary, #00A8A8);
+}
+
+:global([data-theme='dark']) .stateWithPackages {
+  fill: rgba(27, 154, 170, 0.26);
+  stroke: #1b9aaa;
+}
+
+/* 2. States with 0 packages (Greyed out) */
+.stateEmpty {
+  fill: rgba(160, 174, 192, 0.22);
+  stroke: rgba(148, 163, 184, 0.45);
+  cursor: pointer;
+}
+
+:global([data-theme='dark']) .stateEmpty {
+  fill: rgba(71, 85, 105, 0.25);
+  stroke: rgba(100, 116, 139, 0.4);
+}
+
+/* 3. Hover state: Teal highlight */
+.stateHovered,
+.statePath:hover {
+  fill: var(--primary, #00A8A8) !important;
+  stroke: #ffffff !important;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 6px rgba(0, 168, 168, 0.7));
+  z-index: 10;
+}
+
+:global([data-theme='dark']) .stateHovered,
+:global([data-theme='dark']) .statePath:hover {
+  fill: #1b9aaa !important;
+  stroke: #ffffff !important;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 8px rgba(27, 154, 170, 0.85));
+}
+
+/* 4. Active / Selected State (matching current URL) */
+.stateSelected {
+  fill: var(--primary, #00A8A8);
+  stroke: var(--text-main, #ffffff);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px rgba(0, 168, 168, 0.8));
+}
+
+/* 5. Keyboard Focus Support */
+.statePath:focus-visible {
+  outline: none;
+  stroke: var(--primary, #00A8A8) !important;
+  stroke-width: 2.2 !important;
+  filter: drop-shadow(0 0 8px rgba(0, 168, 168, 0.9));
+}
+
+/* ── Interactive Floating Tooltip ─────────────────────────── */
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 100;
+  background: var(--surface, #ffffff);
+  color: var(--text-main, #1e293b);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+  transform: translate(-50%, -125%);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  backdrop-filter: blur(8px);
+}
+
+.tooltipArrow {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--border, #e2e8f0);
+}
+
+.tooltipHighlight {
+  color: var(--primary, #00A8A8);
+  font-weight: 600;
+}
+
+.tooltipComingSoon {
+  color: var(--text-muted, #64748b);
+  font-style: italic;
+}
+
+/* ── Map Legend ───────────────────────────────────────────── */
+.mapLegend {
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendColor {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.legendActive {
+  background: rgba(0, 168, 168, 0.35);
+  border: 1px solid var(--primary, #00A8A8);
+}
+
+.legendEmpty {
+  background: rgba(160, 174, 192, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+/* ── Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .statePath,
+  .tooltip {
+    transition: none !important;
+  }
+}

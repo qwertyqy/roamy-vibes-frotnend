@@ -1,0 +1,33 @@
+.tiltCard {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease;
+  will-change: transform;
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  z-index: 3;
+}
+
+.tiltCard:hover .glare {
+  opacity: 1;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .tiltCard {
+    transform: none !important;
+    transition: none;
+    will-change: auto;
+  }
+
+  .glare {
+    display: none;
+  }
+}

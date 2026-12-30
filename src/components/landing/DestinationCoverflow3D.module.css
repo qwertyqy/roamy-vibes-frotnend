@@ -1,0 +1,323 @@
+.coverflowWrap {
+  position: relative;
+  padding: 36px 0 18px;
+  background: transparent;
+}
+
+.stage {
+  position: relative;
+  height: 420px;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  user-select: none;
+}
+
+.stage:focus-visible {
+  outline: 2px solid #0b6e75;
+  outline-offset: 6px;
+  border-radius: 20px;
+}
+
+.cardSlot {
+  position: absolute;
+  width: min(336px, 78vw);
+  height: 360px;
+  border-radius: 26px;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+  clip-path: inset(0 round 26px);
+  background: #0b2c38;
+  border: none;
+  box-shadow: 0 20px 44px -16px rgba(7, 28, 36, 0.28);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    filter 0.55s ease;
+  cursor: pointer;
+}
+
+.cardSide:hover {
+  filter: brightness(0.92) !important;
+}
+
+.tiltInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+  clip-path: inset(0 round 26px);
+}
+
+.cardActive {
+  border: none;
+  box-shadow: 0 30px 64px -20px rgba(7, 28, 36, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+}
+
+.cardMedia {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+  display: block;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardActive:hover .cardMedia {
+  transform: scale(1.05);
+}
+
+.cardFallback {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  background: linear-gradient(145deg, #0b6e75 0%, #0d4a57 52%, #b5945b 100%);
+  color: rgba(253, 246, 232, 0.92);
+  text-align: center;
+}
+
+.fallbackCompass {
+  opacity: 0.85;
+}
+
+.fallbackName {
+  font-family: var(--rv-font-display, "Ogg Medium", Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(
+    to top,
+    rgba(6, 20, 28, 0.88) 0%,
+    rgba(6, 20, 28, 0.32) 45%,
+    transparent 72%
+  );
+  color: #ffffff;
+  z-index: 2;
+}
+
+.cardOverlayMinimal {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(
+    to top,
+    rgba(6, 20, 28, 0.78) 0%,
+    rgba(6, 20, 28, 0.16) 36%,
+    transparent 60%
+  );
+  color: #ffffff;
+  z-index: 2;
+}
+
+.regionPill {
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(6, 20, 28, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #f4f7f8;
+  margin-bottom: 8px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.cardTitle {
+  font-family: var(--rv-font-display, "Ogg Medium", Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  margin: 0 0 6px;
+  color: #fdf6e9;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.cardTitleSide {
+  font-family: var(--rv-font-display, "Ogg Medium", Georgia, serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  margin: 0;
+  color: rgba(253, 246, 233, 0.94);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.cardDesc {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  margin: 0 0 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #e8cf96;
+  font-weight: 600;
+}
+
+.exploreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fdf6e9;
+}
+
+.exploreArrow {
+  display: inline-block;
+  transition: transform 220ms ease;
+}
+
+.cardActive:hover .exploreArrow {
+  transform: translateX(3px);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.navArrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(11, 110, 117, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b2233;
+  box-shadow: 0 6px 16px -6px rgba(7, 28, 36, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.navArrow:hover {
+  background: #0b6e75;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -6px rgba(11, 110, 117, 0.35);
+}
+
+.navArrow:focus-visible,
+.dot:focus-visible {
+  outline: 2px solid #0b6e75;
+  outline-offset: 2px;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(11, 110, 117, 0.22);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.dot:not(.dotActive):hover {
+  background: rgba(11, 110, 117, 0.45);
+}
+
+.dotActive {
+  width: 22px;
+  height: 8px;
+  border-radius: 999px;
+  background: #0B6E75;
+}
+
+/* Mobile horizontal snap track fallback for ergonomic swipe */
+.mobileTrack {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .stage,
+  .controls {
+    display: none;
+  }
+
+  .mobileTrack {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px 4px 14px;
+    scrollbar-width: none;
+  }
+
+  .mobileTrack::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobileCard {
+    flex: 0 0 80vw;
+    max-width: 300px;
+    height: 300px;
+    border-radius: 26px;
+    overflow: hidden;
+    isolation: isolate;
+    transform: translateZ(0);
+    clip-path: inset(0 round 26px);
+    position: relative;
+    scroll-snap-align: center;
+    box-shadow: 0 16px 32px -12px rgba(7, 28, 36, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardSlot,
+  .cardMedia,
+  .exploreArrow {
+    transition: opacity 150ms ease;
+  }
+  .cardActive:hover .cardMedia,
+  .cardActive:hover .exploreArrow {
+    transform: none;
+  }
+}

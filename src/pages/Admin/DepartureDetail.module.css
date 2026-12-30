@@ -1,0 +1,238 @@
+.departureDetailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary, #0ea5e9);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.titleArea h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--text, #0f172a);
+}
+
+.titleSub {
+  margin: 4px 0 0;
+  color: var(--muted, #64748b);
+  font-size: 0.9rem;
+}
+
+/* TABS */
+.tabNav {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  margin-bottom: 24px;
+}
+
+.tabBtn {
+  background: none;
+  border: none;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.tabBtnActive {
+  color: var(--primary, #0ea5e9);
+  border-bottom-color: var(--primary, #0ea5e9);
+}
+
+/* SEATS STACKED BAR PANEL */
+.seatsPanel {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.stackedBarContainer {
+  margin: 16px 0;
+}
+
+.stackedBar {
+  display: flex;
+  height: 20px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.barBooked {
+  background: #3b82f6;
+  transition: width 0.3s;
+}
+
+.barHeld {
+  background: #f59e0b;
+  transition: width 0.3s;
+}
+
+.barBlocked {
+  background: #64748b;
+  transition: width 0.3s;
+}
+
+.barAvailable {
+  background: #10b981;
+  transition: width 0.3s;
+}
+
+.seatsLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.seatsActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border, #e2e8f0);
+}
+
+/* TABLE STYLING */
+.tableContainer {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.adminTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.adminTable th {
+  background: var(--surface-alt, #f8fafc);
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--muted, #64748b);
+  border-bottom: 1px solid var(--border, #e2e8f0);
+}
+
+.adminTable td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border, #e2e8f0);
+  color: var(--text, #1e293b);
+}
+
+.adminTable tr:hover {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.actionBtnGroup {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btnSm {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--surface, #ffffff);
+  color: var(--text, #1e293b);
+  transition: all 0.15s;
+}
+
+.btnSm:hover {
+  background: var(--surface-alt, #f8fafc);
+}
+
+.btnSmPrimary {
+  background: var(--primary, #0ea5e9);
+  color: #ffffff;
+  border-color: var(--primary, #0ea5e9);
+}
+
+.btnSmPrimary:hover {
+  background: #0284c7;
+}
+
+.btnSmDanger {
+  color: #ef4444;
+  border-color: #fecaca;
+}
+
+.btnSmDanger:hover {
+  background: #fef2f2;
+}
+
+/* MODAL OVERLAYS */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modalContent {
+  background: var(--surface, #ffffff);
+  border-radius: 12px;
+  max-width: 500px;
+  width: 100%;
+  padding: 24px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modalClose {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--muted, #64748b);
+}

@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Roamy Vibes – Public Landing Design System Tokens
+   Light Mode Default: Warm Sand (#F5F3EC), Alabaster (#FFFFFF), Midnight Navy (#0B3049),
+   Ocean Teal (#0E9EAD), Champagne Gold (#D9B56D)
+   Dark Mode ([data-theme="dark"]): Midnight Navy (#07151E / #0B3049), Ocean Teal (#1CC2D4)
+   ========================================================================== */
+
+@font-face {
+  font-family: "Ogg Medium";
+  src: url("/fonts/OggText-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+.rvLandingRoot {
+  /* Core Brand Palette */
+  --ink: #0b3049;
+  --paper: #fdf1e1;
+  --shadow: rgba(11, 48, 73, 0.14);
+
+  --rv-navy: #0b3049;
+  --rv-navy-deep: #061a29;
+  --rv-teal: #0e9ead;
+  --rv-teal-bright: #0e9ead;
+  --rv-gold: #d9b56d;
+  --rv-gold-soft: #9c7426;
+  --rv-sand: #f5f3ec;
+  --rv-alabaster: #ffffff;
+  --rv-coral: #f2674a;
+
+  /* Landing Light Theme Surface & Text Tokens (Default) */
+  --rv-bg-page: #f5f3ec;
+  --rv-bg-alt: #ffffff;
+  --rv-bg-section-accent: linear-gradient(160deg, #f5f3ec 0%, #ffffff 55%, #eef4f5 100%);
+  --rv-bg-hero: #f5f3ec;
+  --rv-hero-end: #f5f3ec;
+  --rv-bg-card: #ffffff;
+  --rv-bg-card-alt: #faf8f2;
+  --rv-bg-glass: rgba(255, 255, 255, 0.92);
+  --rv-bg-glass-dark: rgba(255, 255, 255, 0.94);
+
+  --rv-bg-pavilion: radial-gradient(circle at 84% 18%, rgba(14, 158, 173, 0.1), transparent 50%),
+    radial-gradient(circle at 14% 82%, rgba(217, 181, 109, 0.14), transparent 52%),
+    linear-gradient(145deg, #ffffff 0%, #f5f3ec 60%, #edf4f6 100%);
+  --rv-bg-pavilion-box: rgba(255, 255, 255, 0.92);
+  --rv-bg-cta: radial-gradient(circle at 86% 20%, rgba(14, 158, 173, 0.12), transparent 52%),
+    linear-gradient(135deg, #ffffff 0%, #f5f3ec 100%);
+  --rv-bg-input: #ffffff;
+  --rv-bg-pill-subtle: rgba(11, 48, 73, 0.06);
+
+  --rv-text-primary: #0b3049;
+  --rv-text-secondary: #3b5261;
+  --rv-text-muted: #5a6d7a;
+  --rv-text-on-navy: #0b3049;
+  --rv-text-on-navy-muted: #3b5261;
+  --rv-text-on-accent: #ffffff;
+
+  --rv-btn-primary-bg: #0e9ead;
+  --rv-btn-primary-hover: #0b8491;
+  --rv-btn-primary-text: #ffffff;
+  --rv-btn-secondary-bg: #ffffff;
+  --rv-btn-secondary-text: #0b3049;
+  --rv-btn-secondary-border: rgba(11, 48, 73, 0.22);
+
+  /* Borders & Dividers */
+  --rv-border-subtle: rgba(11, 48, 73, 0.11);
+  --rv-border-strong: rgba(14, 158, 173, 0.34);
+  --rv-border-glass: rgba(11, 48, 73, 0.12);
+  --rv-border-glass-dark: rgba(14, 158, 173, 0.26);
+
+  /* Gradients */
+  --rv-grad-teal: linear-gradient(135deg, #0e9ead 0%, #15b5c6 100%);
+  --rv-grad-gold: linear-gradient(135deg, #d9b56d 0%, #e8cf96 100%);
+  --rv-grad-coral: linear-gradient(135deg, #f2674a 0%, #f78870 100%);
+  --rv-grad-futuristic: linear-gradient(
+    135deg,
+    rgba(14, 158, 173, 0.08) 0%,
+    rgba(217, 181, 109, 0.1) 100%
+  );
+
+  /* Elevation & Glows */
+  --rv-shadow-card: 0 12px 30px rgba(11, 48, 73, 0.08);
+  --rv-shadow-elevated: 0 22px 50px rgba(11, 48, 73, 0.13);
+  --rv-shadow-glow-teal: 0 10px 26px rgba(14, 158, 173, 0.26);
+  --rv-shadow-glow-gold: 0 12px 28px rgba(217, 181, 109, 0.22);
+
+  /* Spacing & Layout Scale */
+  --rv-container-max: 1240px;
+  --rv-header-height: 76px;
+  --rv-section-pad-y: clamp(64px, 8vw, 108px);
+  --rv-radius-sm: 12px;
+  --rv-radius-md: 18px;
+  --rv-radius-lg: 24px;
+  --rv-radius-xl: 32px;
+  --rv-radius-pill: 9999px;
+
+  /* Typography Scale (Ogg Medium Serif + Inter Sans) */
+  --rv-font-display: "Ogg Medium", Georgia, serif;
+  --rv-font-sans: Inter, Satoshi, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --rv-h1: clamp(2.4rem, 4.8vw, 4rem);
+  --rv-h2: clamp(2rem, 3.8vw, 3.1rem);
+  --rv-h3: clamp(1.25rem, 2.1vw, 1.55rem);
+
+  /* Motion Curves */
+  --rv-ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --rv-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --rv-dur-fast: 240ms;
+  --rv-dur-normal: 520ms;
+  --rv-dur-slow: 840ms;
+
+  font-family: var(--rv-font-sans);
+  color: var(--rv-text-primary);
+  background-color: var(--rv-bg-page);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Dark Theme Overrides (Midnight Navy + Ocean Teal + Champagne Gold) */
+[data-theme="dark"] .rvLandingRoot {
+  --ink: #fdf1e1;
+  --shadow: rgba(0, 0, 0, 0.38);
+
+  --rv-teal: #1cc2d4;
+  --rv-teal-bright: #6ce7f4;
+  --rv-gold-soft: #e8cf96;
+
+  --rv-bg-page: #07151e;
+  --rv-bg-alt: #0b1f2c;
+  --rv-bg-section-accent: linear-gradient(160deg, #07151e 0%, #0b3049 55%, #0d3a57 100%);
+  --rv-bg-hero: #07151e;
+  --rv-hero-end: #07151e;
+  --rv-bg-card: rgba(11, 31, 44, 0.92);
+  --rv-bg-card-alt: #10293a;
+  --rv-bg-glass: rgba(11, 31, 44, 0.86);
+  --rv-bg-glass-dark: rgba(6, 26, 41, 0.84);
+
+  --rv-bg-pavilion: radial-gradient(circle at 82% 24%, rgba(28, 194, 212, 0.2), transparent 52%),
+    radial-gradient(circle at 18% 82%, rgba(217, 181, 109, 0.14), transparent 50%),
+    linear-gradient(145deg, #071e30 0%, #0b3049 55%, #0e3d5b 100%);
+  --rv-bg-pavilion-box: rgba(6, 26, 41, 0.66);
+  --rv-bg-cta: radial-gradient(circle at 85% 20%, rgba(28, 194, 212, 0.22), transparent 52%),
+    linear-gradient(135deg, #09263c 0%, #0d3a58 100%);
+  --rv-bg-input: rgba(6, 26, 41, 0.82);
+  --rv-bg-pill-subtle: rgba(255, 255, 255, 0.08);
+
+  --rv-text-primary: #f6fafc;
+  --rv-text-secondary: #c5d7e2;
+  --rv-text-muted: #8ba4b4;
+  --rv-text-on-navy: #f6fafc;
+  --rv-text-on-navy-muted: rgba(246, 250, 252, 0.8);
+
+  --rv-btn-primary-bg: linear-gradient(135deg, #0e9ead 0%, #1cc2d4 100%);
+  --rv-btn-primary-hover: #29cde0;
+  --rv-btn-primary-text: #ffffff;
+  --rv-btn-secondary-bg: rgba(255, 255, 255, 0.08);
+  --rv-btn-secondary-text: #ffffff;
+  --rv-btn-secondary-border: rgba(255, 255, 255, 0.28);
+
+  --rv-border-subtle: rgba(255, 255, 255, 0.11);
+  --rv-border-strong: rgba(28, 194, 212, 0.36);
+  --rv-border-glass: rgba(255, 255, 255, 0.16);
+  --rv-border-glass-dark: rgba(28, 194, 212, 0.32);
+
+  --rv-shadow-card: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --rv-shadow-elevated: 0 24px 58px rgba(0, 0, 0, 0.56);
+}
+
+.rvLandingRoot :is(a, button, input, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--rv-teal);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(14, 158, 173, 0.25);
+}
+
+/* Respect Reduced Motion Globally inside Landing Scope */
+@media (prefers-reduced-motion: reduce) {
+  .rvLandingRoot,
+  .rvLandingRoot * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

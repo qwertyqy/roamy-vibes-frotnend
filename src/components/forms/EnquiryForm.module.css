@@ -1,0 +1,391 @@
+/* ── Roamy Vibes Luxury Enquiry Form (Phase 4F) ───────────────────────── */
+
+.formContainer {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.apiAlert {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm, 8px);
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:global([data-theme="dark"]) .apiAlert {
+  background: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* ── 2-Column Responsive Input Grid ───────────────────────────── */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.inputLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text, #0b2233);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+:global([data-theme="dark"]) .inputLabel {
+  color: var(--text, #f0f6f9);
+}
+
+.requiredStar {
+  color: var(--coral, #f2674a);
+  font-weight: 700;
+}
+
+.inputField,
+.selectField {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm, 8px);
+  border: 1.5px solid var(--border, #cbd5dc);
+  background: var(--surface, #ffffff);
+  color: var(--text, #0b2233);
+  font-size: 0.94rem;
+  font-family: var(--font-body);
+  transition: all var(--transition-fast);
+  box-sizing: border-box;
+  color-scheme: light;
+}
+
+.selectField {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b3049' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+:global([data-theme="dark"]) .inputField,
+:global([data-theme="dark"]) .selectField {
+  background-color: var(--surface, #0b1f2c);
+  border-color: var(--border, #1a3c52);
+  color: var(--text, #f0f6f9);
+  color-scheme: dark;
+}
+
+:global([data-theme="dark"]) .selectField {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d9b56d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+.inputField:focus,
+.selectField:focus {
+  outline: none;
+  border-color: var(--primary, #0e9ead);
+  box-shadow: 0 0 0 3px rgba(14, 158, 173, 0.2);
+  background-color: var(--surface, #ffffff);
+}
+
+:global([data-theme="dark"]) .inputField:focus,
+:global([data-theme="dark"]) .selectField:focus {
+  background-color: var(--surface-alt, #10293a);
+  box-shadow: 0 0 0 3px rgba(28, 194, 212, 0.25);
+}
+
+.inputFieldDisabled {
+  background: var(--surface-alt, #f5f3ec) !important;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+:global([data-theme="dark"]) .inputFieldDisabled {
+  background: var(--surface-alt, #07151e) !important;
+}
+
+.inputError {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18) !important;
+}
+
+.errorText {
+  font-size: 0.76rem;
+  color: #ef4444;
+  font-weight: 500;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+:global([data-theme="dark"]) .errorText {
+  color: #f87171;
+}
+
+/* ── Checkboxes ───────────────────────────────────────────────── */
+.checkboxWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--text-secondary, #3d505c);
+  cursor: pointer;
+  margin-bottom: 12px;
+  user-select: none;
+  line-height: 1.45;
+}
+
+:global([data-theme="dark"]) .checkboxWrapper {
+  color: var(--muted, #829aa8);
+}
+
+.checkboxInput {
+  accent-color: var(--teal, #0e9ead);
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.checkboxInput:focus-visible,
+.submitBtn:focus-visible,
+.whatsappBtn:focus-visible,
+.resetBtn:focus-visible {
+  outline: 2px solid var(--coral, #f2674a);
+  outline-offset: 2px;
+}
+
+/* ── Submit Button ────────────────────────────────────────────── */
+.submitBtn {
+  width: 100%;
+  min-height: 50px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--teal, #0e9ead) 0%, #16b8c8 100%);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(14, 158, 173, 0.35);
+  transition: all var(--transition-normal);
+  margin-top: 8px;
+}
+
+.submitBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(14, 158, 173, 0.45);
+  background: linear-gradient(135deg, #12acc0 0%, #1eccde 100%);
+}
+
+.submitBtn:active {
+  transform: translateY(1px);
+}
+
+.submitBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btnSpinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Success Feedback Card ────────────────────────────────────── */
+.successCard {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-lg, 16px);
+  padding: 32px 24px;
+  text-align: center;
+  animation: fadeIn 0.4s var(--ease-out);
+}
+
+:global([data-theme="dark"]) .successCard {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.successIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin: 0 auto 16px;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+}
+
+.successTitle {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text, #0b2233);
+  margin: 0 0 8px;
+}
+
+:global([data-theme="dark"]) .successTitle {
+  color: #ffffff;
+}
+
+.successDesc {
+  font-size: 0.94rem;
+  color: var(--muted, #5a6872);
+  margin: 0 0 24px;
+  line-height: 1.55;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+:global([data-theme="dark"]) .successDesc {
+  color: #c2d3dd;
+}
+
+.successActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.whatsappBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #ffffff;
+  padding: 11px 22px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+  transition: all var(--transition-fast);
+}
+
+.whatsappBtn:hover {
+  background: #20ba5a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.42);
+}
+
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--text, #0b2233);
+  border: 1.5px solid var(--border, #cbd5dc);
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+:global([data-theme="dark"]) .resetBtn {
+  color: var(--text, #f0f6f9);
+  border-color: var(--border, #1a3c52);
+}
+
+.resetBtn:hover {
+  background: var(--surface-hover, #f0ede3);
+  border-color: var(--primary, #0e9ead);
+  color: var(--primary, #0e9ead);
+}
+
+:global([data-theme="dark"]) .resetBtn:hover {
+  background: var(--surface-hover, #153449);
+  border-color: var(--primary, #1cc2d4);
+  color: #1cc2d4;
+}
+
+/* ── Keyframe Animations ──────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive Viewports ─────────────────────────────────────── */
+@media (max-width: 640px) {
+  .grid2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .successActions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .whatsappBtn,
+  .resetBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ── Accessibility: Prefers Reduced Motion ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .submitBtn,
+  .whatsappBtn,
+  .resetBtn,
+  .successCard {
+    animation: none !important;
+    transition: none !important;
+  }
+}

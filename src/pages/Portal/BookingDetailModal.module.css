@@ -1,0 +1,559 @@
+/* ── Roamy Vibes Customer Booking Details Modal (Phase 9D) ────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 55);
+  background: rgba(7, 21, 30, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: var(--surface, #ffffff);
+  color: var(--navy, #0b3049);
+  border: 1px solid rgba(11, 48, 73, 0.14);
+  box-shadow: 0 28px 64px -18px rgba(7, 25, 38, 0.45);
+  animation: modalSlideUp 0.28s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.modal a:focus-visible,
+.modal button:focus-visible {
+  outline: 2px solid var(--coral, #f2674a);
+  outline-offset: 2px;
+}
+
+/* ── Modal Header ─────────────────────────────────────────────────────── */
+.modalHeader {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 28px 24px;
+  background: linear-gradient(135deg, var(--navy, #0b3049) 0%, #0e4461 58%, #0c5563 100%);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(217, 181, 109, 0.28);
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.refPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(217, 181, 109, 0.42);
+  color: #f3d9a2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.modalTitle {
+  margin: 0 0 10px;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.headerBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--radius-full, 9999px);
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.statusPending {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.statusPartial {
+  background: rgba(14, 158, 173, 0.26);
+  color: #7ee7f2;
+  border: 1px solid rgba(126, 231, 242, 0.45);
+}
+
+.statusConfirmed {
+  background: rgba(16, 185, 129, 0.24);
+  color: #a7f3d0;
+  border: 1px solid rgba(110, 231, 183, 0.45);
+}
+
+.statusCancelled {
+  background: rgba(239, 68, 68, 0.24);
+  color: #fecaca;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+}
+
+.paymentPill {
+  padding: 4px 11px;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.closeBtn {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.closeBtn:hover {
+  background: rgba(242, 103, 74, 0.85);
+  border-color: transparent;
+  transform: scale(1.06);
+}
+
+/* ── Modal Body ───────────────────────────────────────────────────────── */
+.modalBody {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sectionBox {
+  background: #faf8f3;
+  border: 1px solid rgba(11, 48, 73, 0.09);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.sectionHeading {
+  margin: 0 0 14px;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal, #0e9ead);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.infoLabel {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary, #5a6872);
+  margin-bottom: 2px;
+}
+
+.infoValue {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--navy, #0b3049);
+  word-break: break-word;
+}
+
+/* Financials */
+.amountsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.amountStat {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(11, 48, 73, 0.08);
+}
+
+.amountBig {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy, #0b3049);
+}
+
+.paidText { color: #059669; }
+.dueText { color: #b45309; }
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary, #5a6872);
+  margin-bottom: 6px;
+}
+
+.progressTrack {
+  height: 8px;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(11, 48, 73, 0.1);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: var(--radius-full, 9999px);
+  background: linear-gradient(90deg, var(--teal, #0e9ead), var(--gold, #d9b56d));
+  transition: width 0.4s ease;
+}
+
+.progressFillDone {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.breakdownList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(11, 48, 73, 0.12);
+  font-size: 0.83rem;
+  color: var(--text-secondary, #475569);
+}
+
+/* Payment History List */
+.paymentsTable {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.paymentRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(11, 48, 73, 0.08);
+  font-size: 0.86rem;
+}
+
+.paymentMethod {
+  font-weight: 700;
+  color: var(--navy, #0b3049);
+}
+
+.paymentDate {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #5a6872);
+}
+
+.paymentRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.paymentAmt {
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-weight: 700;
+  color: #059669;
+}
+
+.paymentState {
+  padding: 2px 9px;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(14, 158, 173, 0.12);
+  color: #0e7490;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Itinerary Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dayCard {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(11, 48, 73, 0.08);
+  border-left: 4px solid var(--teal, #0e9ead);
+}
+
+.dayTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.dayPill {
+  padding: 3px 10px;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--navy, #0b3049);
+  color: var(--gold, #d9b56d);
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.dayTitle {
+  margin: 0;
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--navy, #0b3049);
+}
+
+.dayDesc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--text-secondary, #475569);
+}
+
+.dayMetaTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dayMetaTag {
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(217, 181, 109, 0.16);
+  color: #6b4e16;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.unavailableNote {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--text-secondary, #5a6872);
+}
+
+/* Footer */
+.modalFooter {
+  padding: 16px 28px 22px;
+  border-top: 1px solid rgba(11, 48, 73, 0.09);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.footerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: var(--radius-full, 9999px);
+  border: 1.5px solid rgba(11, 48, 73, 0.18);
+  color: var(--navy, #0b3049);
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.secondaryLink:hover {
+  border-color: var(--teal, #0e9ead);
+  color: var(--teal, #0e9ead);
+}
+
+.closeFooterBtn {
+  padding: 8px 18px;
+  border-radius: var(--radius-full, 9999px);
+  border: 1.5px solid rgba(11, 48, 73, 0.18);
+  background: transparent;
+  color: var(--navy, #0b3049);
+  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.closeFooterBtn:hover {
+  background: rgba(11, 48, 73, 0.06);
+}
+
+/* ── Dark Mode Overrides ──────────────────────────────────────────────── */
+:global([data-theme="dark"]) .modal {
+  background: #0f293d;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+:global([data-theme="dark"]) .sectionBox {
+  background: rgba(7, 21, 32, 0.72);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+:global([data-theme="dark"]) .amountStat,
+:global([data-theme="dark"]) .paymentRow,
+:global([data-theme="dark"]) .dayCard {
+  background: #0b2030;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+:global([data-theme="dark"]) .infoValue,
+:global([data-theme="dark"]) .amountBig,
+:global([data-theme="dark"]) .paymentMethod,
+:global([data-theme="dark"]) .dayTitle,
+:global([data-theme="dark"]) .secondaryLink,
+:global([data-theme="dark"]) .closeFooterBtn {
+  color: #f8fafc;
+}
+
+:global([data-theme="dark"]) .infoLabel,
+:global([data-theme="dark"]) .progressMeta,
+:global([data-theme="dark"]) .breakdownList,
+:global([data-theme="dark"]) .paymentDate,
+:global([data-theme="dark"]) .dayDesc,
+:global([data-theme="dark"]) .unavailableNote {
+  color: #cbd5e1;
+}
+
+:global([data-theme="dark"]) .paidText,
+:global([data-theme="dark"]) .paymentAmt {
+  color: #34d399;
+}
+
+:global([data-theme="dark"]) .dueText {
+  color: #fbbf24;
+}
+
+:global([data-theme="dark"]) .progressTrack {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+:global([data-theme="dark"]) .paymentState {
+  background: rgba(14, 158, 173, 0.22);
+  color: #67e8f9;
+}
+
+:global([data-theme="dark"]) .dayMetaTag {
+  background: rgba(217, 181, 109, 0.18);
+  color: #f3d9a2;
+}
+
+:global([data-theme="dark"]) .modalFooter {
+  border-top-color: rgba(148, 163, 184, 0.18);
+}
+
+:global([data-theme="dark"]) .secondaryLink,
+:global([data-theme="dark"]) .closeFooterBtn {
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .overlay {
+    padding: 10px;
+  }
+
+  .modalHeader,
+  .modalBody,
+  .modalFooter {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .infoGrid,
+  .amountsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .modal {
+    animation: none !important;
+  }
+
+  .closeBtn,
+  .progressFill,
+  .secondaryLink {
+    transition: none !important;
+  }
+}

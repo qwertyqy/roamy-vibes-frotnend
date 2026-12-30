@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Header & Navigation Module Styles - Roamy Vibes Premium Travel
+   ========================================================================== */
+
+.headerWrapper {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky, 30);
+  background: var(--header-bg, #0b3049);
+  color: var(--header-text, #ffffff);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(7, 21, 30, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all var(--transition-normal);
+}
+
+.headerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+}
+
+/* ── Brand & Logo ─────────────────────────────────────────── */
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+  user-select: none;
+  transition: transform var(--transition-fast);
+}
+
+.brandLink:hover {
+  transform: translateY(-1px);
+}
+
+.logoMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-normal);
+}
+
+.brandLink:hover .logoMark {
+  transform: rotate(20deg);
+}
+
+.brandText {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.brandAccent {
+  color: var(--gold, #d9b56d);
+}
+
+/* ── Hamburger Drawer Toggle Button (Visible on Desktop and Mobile) ── */
+.drawerToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: rgba(14, 158, 173, 0.14);
+  border: 1px solid rgba(14, 158, 173, 0.42);
+  border-radius: var(--radius-sm, 10px);
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(11, 48, 73, 0.18);
+}
+
+.drawerToggle:hover {
+  background: var(--primary, #0e9ead);
+  border-color: var(--primary, #0e9ead);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(14, 158, 173, 0.45);
+  transform: translateY(-1px);
+}
+
+.drawerToggle:active {
+  transform: scale(0.95);
+}
+
+/* ── Desktop Nav Links ────────────────────────────────────── */
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.navLink:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Active Page Indication: Underline + subtle pill */
+.navLinkActive {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  font-weight: 600;
+}
+
+.navLinkActive::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary, #0e9ead), var(--gold, #d9b56d));
+  border-radius: 2px;
+  animation: navUnderline 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes navUnderline {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ── Destinations Mega Menu Trigger ────────────────────────── */
+.destinationsNavItem {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+}
+
+.destLinkWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.navArrow {
+  font-size: 10px;
+  display: inline-block;
+  transition: transform var(--transition-normal);
+  opacity: 0.8;
+}
+
+.destinationsNavItem:hover .navArrow,
+.navArrowOpen {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* ── Actions Toolbar ──────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Favourites / Wishlist Button */
+.wishlistBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), transform 120ms ease;
+}
+
+.wishlistBtn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.heartIcon {
+  color: #ffffff;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.heartActive {
+  color: var(--coral, #f2674a);
+  animation: heartPulse 0.3s ease;
+}
+
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.wishlistBadge {
+  font-size: 12px;
+  background: var(--coral, #f2674a);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  padding: 1px 7px;
+  line-height: 1.2;
+}
+
+/* Theme Toggle Button */
+.themeToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.themeToggleBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: rotate(15deg);
+}
+
+/* User Account & Dropdown */
+.userDropdownWrapper {
+  position: relative;
+}
+
+.userBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.userBtn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.userDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 200px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 6px 0;
+  list-style: none;
+  margin: 0;
+  z-index: var(--z-dropdown, 20);
+  animation: dropdownEnter 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.dropdownItem:hover {
+  background: var(--surface-hover);
+  color: var(--primary);
+}
+
+.dropdownDivider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 4px 0;
+}
+
+/* ── Responsive Rules ─────────────────────────────────────── */
+@media (max-width: 960px) {
+  .desktopNav {
+    display: none;
+  }
+  .langPillContainer {
+    display: none; /* Managed inside drawer */
+  }
+}
+
+@media (max-width: 480px) {
+  .headerContainer {
+    gap: 6px;
+  }
+  .drawerToggle {
+    width: 34px;
+    height: 34px;
+  }
+  .brandLink {
+    gap: 6px;
+  }
+  .logoMark svg {
+    width: 24px;
+    height: 24px;
+  }
+  .brandText {
+    font-size: 0.98rem;
+  }
+  .toolbar {
+    gap: 5px;
+  }
+  .wishlistBtn {
+    padding: 5px 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .themeToggleBtn {
+    width: 32px;
+    height: 32px;
+  }
+  .userBtn {
+    padding: 5px 9px;
+    gap: 5px;
+    font-size: 12px;
+    max-width: 88px;
+  }
+  .userBtn span:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

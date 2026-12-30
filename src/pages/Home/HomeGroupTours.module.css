@@ -1,0 +1,203 @@
+/* ── Roamy Vibes Luxury Home Group Tours (Phase 4D) ────────────────────── */
+
+.sectionWrapper {
+  background: var(--surface, #ffffff);
+  border-top: 1px solid var(--border-subtle, #edf2f5);
+  border-bottom: 1px solid var(--border-subtle, #edf2f5);
+  padding: 64px 0 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+:global([data-theme="dark"]) .sectionWrapper {
+  background: var(--surface, #0b1f2c);
+  border-top-color: rgba(255, 255, 255, 0.06);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Section Header ───────────────────────────────────────────── */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 20px;
+  animation: fadeInDown 0.6s var(--ease-out);
+}
+
+.headerTextGroup {
+  max-width: 720px;
+}
+
+.sectionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(14, 158, 173, 0.1);
+  color: var(--primary, #0e9ead);
+  border: 1px solid rgba(14, 158, 173, 0.28);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 2.6vw + 0.5rem, 2.4rem);
+  font-weight: 800;
+  color: var(--text, #0b2233);
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+:global([data-theme="dark"]) .sectionTitle {
+  color: var(--text, #f0f6f9);
+}
+
+.titleAccent {
+  color: var(--teal, #0e9ead);
+  display: inline-block;
+}
+
+:global([data-theme="dark"]) .titleAccent {
+  color: #1cc2d4;
+}
+
+.sectionSubtitle {
+  font-size: clamp(0.95rem, 1vw + 0.4rem, 1.05rem);
+  color: var(--muted, #5a6872);
+  margin: 0;
+  line-height: 1.6;
+}
+
+:global([data-theme="dark"]) .sectionSubtitle {
+  color: var(--muted, #829aa8);
+}
+
+.headerAction {
+  flex-shrink: 0;
+}
+
+.exploreAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-alt, #f5f3ec);
+  border: 1.5px solid var(--border, #cbd5dc);
+  color: var(--text, #0b2233);
+  padding: 12px 26px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(11, 48, 73, 0.06);
+  transition: all var(--transition-normal);
+}
+
+:global([data-theme="dark"]) .exploreAllBtn {
+  background: var(--surface-elevated, #112a3b);
+  border-color: var(--border, #1a3c52);
+  color: var(--text, #f0f6f9);
+}
+
+.exploreAllBtn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary, #0e9ead);
+  color: var(--primary, #0e9ead);
+  box-shadow: 0 6px 20px rgba(14, 158, 173, 0.22);
+}
+
+:global([data-theme="dark"]) .exploreAllBtn:hover {
+  border-color: var(--primary, #1cc2d4);
+  color: #1cc2d4;
+}
+
+.arrowIcon {
+  font-size: 1.1rem;
+  transition: transform var(--transition-fast);
+}
+
+.exploreAllBtn:hover .arrowIcon {
+  transform: translateX(4px);
+}
+
+/* ── Grid Layout ──────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  animation: fadeInUp 0.5s var(--ease-out);
+}
+
+/* ── Keyframe Animations ──────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive Viewports ─────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .sectionWrapper {
+    padding: 52px 0 60px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sectionWrapper {
+    padding: 42px 0 48px;
+  }
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .headerAction {
+    width: 100%;
+  }
+  .exploreAllBtn {
+    width: 100%;
+    justify-content: center;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* ── Accessibility: Prefers Reduced Motion ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .sectionHeader,
+  .grid,
+  .exploreAllBtn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

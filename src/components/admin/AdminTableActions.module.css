@@ -1,0 +1,210 @@
+.root {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 196px;
+  max-width: 210px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btnAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.btnAction:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btnAction:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btnAction:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* View: Neutral Outline */
+.btnView {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-color: var(--border);
+}
+
+.btnView:hover:not(:disabled) {
+  background: var(--surface-alt);
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+
+/* Edit: Teal Outline */
+.btnEdit {
+  background: rgba(14, 158, 173, 0.08);
+  color: #0b7b88;
+  border-color: rgba(14, 158, 173, 0.45);
+}
+
+.btnEdit:hover:not(:disabled) {
+  background: rgba(14, 158, 173, 0.16);
+  border-color: var(--teal, #0e9ead);
+  color: #085c66;
+}
+
+:global([data-theme="dark"]) .btnEdit {
+  background: rgba(28, 194, 212, 0.12);
+  color: #67e8f9;
+  border-color: rgba(28, 194, 212, 0.42);
+}
+
+:global([data-theme="dark"]) .btnEdit:hover:not(:disabled) {
+  background: rgba(28, 194, 212, 0.22);
+  border-color: #3ad3e3;
+  color: #cffafe;
+}
+
+/* Deactivate / Unpublish: Amber Warning */
+.btnWarn {
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.btnWarn:hover:not(:disabled) {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #78350f;
+}
+
+:global([data-theme="dark"]) .btnWarn {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+:global([data-theme="dark"]) .btnWarn:hover:not(:disabled) {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: #fbbf24;
+  color: #fef08a;
+}
+
+/* Activate / Publish: Green Success */
+.btnSuccess {
+  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.btnSuccess:hover:not(:disabled) {
+  background: #d1fae5;
+  border-color: #059669;
+  color: #064e3b;
+}
+
+:global([data-theme="dark"]) .btnSuccess {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.42);
+}
+
+:global([data-theme="dark"]) .btnSuccess:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.26);
+  border-color: #34d399;
+  color: #a7f3d0;
+}
+
+/* Delete: Red Danger */
+.btnDanger {
+  background: rgba(239, 68, 68, 0.1);
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.42);
+}
+
+.btnDanger:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+}
+
+:global([data-theme="dark"]) .btnDanger {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.42);
+}
+
+:global([data-theme="dark"]) .btnDanger:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+/* Mobile Compact Menu */
+.mobileWrap {
+  display: none;
+  position: relative;
+  justify-content: flex-end;
+}
+
+.mobileTrigger {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mobileMenu {
+  position: absolute;
+  right: 0;
+  top: 38px;
+  z-index: 30;
+  width: 156px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    display: none;
+  }
+
+  .mobileWrap {
+    display: flex;
+  }
+}

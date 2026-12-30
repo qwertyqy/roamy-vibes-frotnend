@@ -1,0 +1,79 @@
+/* Light Mode (Default) */
+:root, [data-theme="light"] {
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface-alt: #f5f3ec;
+  --surface-hover: #f0ede3;
+  --surface-elevated: #ffffff;
+  --text: #0b2233;
+  --text-secondary: #3d505c;
+  --muted: #5a6872;
+  --border: #e2e8ec;
+  --border-subtle: #edf2f5;
+  --border-hover: #cbd5dc;
+  --primary: var(--teal);
+  --primary-hover: #0c8794;
+  --primary-contrast: #ffffff;
+  --primary-subtle: rgba(14, 158, 173, 0.10);
+  --accent-gold: var(--gold);
+  --accent-coral: var(--coral);
+  --shadow: var(--shadow-md);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --header-bg: var(--navy);
+  --header-text: #ffffff;
+  --badge-high-bg: #fee2e2;
+  --badge-high-text: #991b1b;
+  --badge-high-border: #fecaca;
+  --badge-warn-bg: #fef3c7;
+  --badge-warn-text: #92400e;
+  --badge-warn-border: #fde68a;
+  --badge-info-bg: #e0f2fe;
+  --badge-info-text: #0369a1;
+  --badge-info-border: #bae6fd;
+  --badge-success-bg: #dcfce7;
+  --badge-success-text: #15803d;
+  --badge-success-border: #bbf7d0;
+  --badge-neutral-bg: #f1f5f9;
+  --badge-neutral-text: #475569;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --bg: #07151e;
+  --surface: #0b1f2c;
+  --surface-alt: #10293a;
+  --surface-hover: #153449;
+  --surface-elevated: #112a3b;
+  --text: #f0f6f9;
+  --text-secondary: #c2d3dd;
+  --muted: #8aa3b2;
+  --border: #1a3c52;
+  --border-subtle: #122c3d;
+  --border-hover: #295572;
+  --primary: #1cc2d4;
+  --primary-hover: #3ad3e3;
+  --primary-contrast: #04141c;
+  --primary-subtle: rgba(28, 194, 212, 0.15);
+  --accent-gold: #e2c17d;
+  --accent-coral: #ff775c;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --glass-bg: rgba(11, 31, 44, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --header-bg: #07151e;
+  --header-text: #f0f6f9;
+  --badge-high-bg: rgba(239, 68, 68, 0.18);
+  --badge-high-text: #fca5a5;
+  --badge-high-border: rgba(239, 68, 68, 0.35);
+  --badge-warn-bg: rgba(245, 158, 11, 0.18);
+  --badge-warn-text: #fcd34d;
+  --badge-warn-border: rgba(245, 158, 11, 0.35);
+  --badge-info-bg: rgba(28, 194, 212, 0.18);
+  --badge-info-text: #67e8f9;
+  --badge-info-border: rgba(28, 194, 212, 0.35);
+  --badge-success-bg: rgba(16, 185, 129, 0.18);
+  --badge-success-text: #6ee7b7;
+  --badge-success-border: rgba(16, 185, 129, 0.35);
+  --badge-neutral-bg: #132e40;
+  --badge-neutral-text: #a5bac7;
+}

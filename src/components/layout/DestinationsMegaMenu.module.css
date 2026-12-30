@@ -1,0 +1,709 @@
+/* ==========================================================================
+   Destinations Mega Menu Styles - Roamy Vibes (Phase 5E Premium)
+   ========================================================================== */
+
+.megaMenuWrapper {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1300px, 97vw);
+  max-height: calc(85vh - 65px);
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-xl, 20px);
+  box-shadow: 0 20px 50px rgba(11, 48, 73, 0.16);
+  padding: 0;
+  z-index: 100;
+  color: var(--text, #0b2233);
+  animation: megaMenuSlideDown 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+:global([data-theme="dark"]) .megaMenuWrapper {
+  background: rgba(11, 31, 44, 0.98);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  color: #f0f6f9;
+}
+
+@keyframes megaMenuSlideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ── 1. Internal Scrollable Body with Contained Overscroll ──────── */
+.scrollBody {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 18px 24px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border, #cbd5dc) transparent;
+}
+
+:global([data-theme="dark"]) .scrollBody {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.scrollBody::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollBody::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollBody::-webkit-scrollbar-thumb {
+  background: var(--border, #cbd5dc);
+  border-radius: 4px;
+}
+
+:global([data-theme="dark"]) .scrollBody::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.scrollBody::-webkit-scrollbar-thumb:hover {
+  background: var(--teal, #0e9ead);
+}
+
+/* ── 2. Columns Grid ────────────────────────────────────────────── */
+.columnsGrid {
+  display: grid;
+  grid-template-columns: minmax(410px, 2.7fr) repeat(8, minmax(88px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* ── 3. India Column ────────────────────────────────────────────── */
+.indiaColumn {
+  padding-right: 16px;
+  border-right: 1px solid var(--border-light, #edf2f5);
+  min-width: 0;
+}
+
+:global([data-theme="dark"]) .indiaColumn {
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+
+.flagIcon {
+  font-size: 1.1rem;
+}
+
+.indiaZonesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+  align-items: start;
+}
+
+/* Base Zone Card */
+.zoneBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid var(--border-light, #edf2f5);
+  background: var(--surface-alt, #fafbfc);
+  transition: all var(--transition-fast);
+  min-width: 0;
+  overflow: hidden;
+}
+
+:global([data-theme="dark"]) .zoneBlock {
+  background: #091b27;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.zoneTitle {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 7px;
+  border-radius: var(--radius-xs, 4px);
+  margin-bottom: 2px;
+  letter-spacing: -0.01em;
+  transition: all var(--transition-fast);
+}
+
+.zoneTitle:hover {
+  text-decoration: underline;
+}
+
+.zoneTitleActive {
+  font-weight: 800;
+  color: var(--gold, #d9b56d) !important;
+}
+
+/* ── North India: Ice Blue (Light) / Deep Ocean Blue (Dark) ────── */
+.zoneNorthIndia {
+  border-left: 3.5px solid #3b82f6;
+  background: rgba(59, 130, 246, 0.035);
+}
+.zoneNorthIndia .zoneTitle {
+  color: #1e40af;
+  background: rgba(59, 130, 246, 0.08);
+}
+.zoneNorthIndia .stateLink:hover {
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.08);
+}
+:global([data-theme="dark"]) .zoneNorthIndia {
+  border-left-color: #60a5fa;
+  background: rgba(30, 58, 138, 0.18);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+:global([data-theme="dark"]) .zoneNorthIndia .zoneTitle {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.18);
+}
+:global([data-theme="dark"]) .zoneNorthIndia .stateLink:hover {
+  color: #bfdbfe;
+  background: rgba(59, 130, 246, 0.18);
+}
+
+/* ── South India: Soft Teal (Light) / Deep Teal (Dark) ─────────── */
+.zoneSouthIndia {
+  border-left: 3.5px solid #0e9ead;
+  background: rgba(14, 158, 173, 0.035);
+}
+.zoneSouthIndia .zoneTitle {
+  color: #096c77;
+  background: rgba(14, 158, 173, 0.08);
+}
+.zoneSouthIndia .stateLink:hover {
+  color: #0e9ead;
+  background: rgba(14, 158, 173, 0.08);
+}
+:global([data-theme="dark"]) .zoneSouthIndia {
+  border-left-color: #2ed1e2;
+  background: rgba(11, 48, 73, 0.28);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+:global([data-theme="dark"]) .zoneSouthIndia .zoneTitle {
+  color: #2ed1e2;
+  background: rgba(14, 158, 173, 0.18);
+}
+:global([data-theme="dark"]) .zoneSouthIndia .stateLink:hover {
+  color: #5eead4;
+  background: rgba(14, 158, 173, 0.18);
+}
+
+/* ── West India: Champagne Gold (Light) / Deep Bronze (Dark) ──── */
+.zoneWestIndia {
+  border-left: 3.5px solid #d9b56d;
+  background: rgba(217, 181, 109, 0.045);
+}
+.zoneWestIndia .zoneTitle {
+  color: #855c06;
+  background: rgba(217, 181, 109, 0.1);
+}
+.zoneWestIndia .stateLink:hover {
+  color: #996d0c;
+  background: rgba(217, 181, 109, 0.1);
+}
+:global([data-theme="dark"]) .zoneWestIndia {
+  border-left-color: #d9b56d;
+  background: rgba(120, 85, 20, 0.18);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+:global([data-theme="dark"]) .zoneWestIndia .zoneTitle {
+  color: #f5d487;
+  background: rgba(217, 181, 109, 0.18);
+}
+:global([data-theme="dark"]) .zoneWestIndia .stateLink:hover {
+  color: #fde68a;
+  background: rgba(217, 181, 109, 0.18);
+}
+
+/* ── East India: Soft Lavender (Light) / Deep Plum (Dark) ─────── */
+.zoneEastIndia {
+  border-left: 3.5px solid #8b5cf6;
+  background: rgba(139, 92, 246, 0.035);
+}
+.zoneEastIndia .zoneTitle {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.08);
+}
+.zoneEastIndia .stateLink:hover {
+  color: #5b21b6;
+  background: rgba(139, 92, 246, 0.08);
+}
+:global([data-theme="dark"]) .zoneEastIndia {
+  border-left-color: #a78bfa;
+  background: rgba(88, 28, 135, 0.2);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+:global([data-theme="dark"]) .zoneEastIndia .zoneTitle {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.18);
+}
+:global([data-theme="dark"]) .zoneEastIndia .stateLink:hover {
+  color: #ddd6fe;
+  background: rgba(139, 92, 246, 0.18);
+}
+
+/* ── North-East India: Sage Green (Light) / Forest Green (Dark) ─ */
+.zoneNorthEastIndia {
+  border-left: 3.5px solid #10b981;
+  background: rgba(16, 185, 129, 0.035);
+}
+.zoneNorthEastIndia .zoneTitle {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.08);
+}
+.zoneNorthEastIndia .stateLink:hover {
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.08);
+}
+:global([data-theme="dark"]) .zoneNorthEastIndia {
+  border-left-color: #34d399;
+  background: rgba(6, 78, 59, 0.2);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+:global([data-theme="dark"]) .zoneNorthEastIndia .zoneTitle {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.18);
+}
+:global([data-theme="dark"]) .zoneNorthEastIndia .stateLink:hover {
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+/* ── Islands: Soft Aqua (Light) / Deep Aqua (Dark) ────────────── */
+.zoneIslands {
+  border-left: 3.5px solid #06b6d4;
+  background: rgba(6, 182, 212, 0.035);
+}
+.zoneIslands .zoneTitle {
+  color: #0e7490;
+  background: rgba(6, 182, 212, 0.08);
+}
+.zoneIslands .stateLink:hover {
+  color: #155e75;
+  background: rgba(6, 182, 212, 0.08);
+}
+:global([data-theme="dark"]) .zoneIslands {
+  border-left-color: #22d3ee;
+  background: rgba(14, 116, 144, 0.2);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+:global([data-theme="dark"]) .zoneIslands .zoneTitle {
+  color: #67e8f9;
+  background: rgba(6, 182, 212, 0.18);
+}
+:global([data-theme="dark"]) .zoneIslands .stateLink:hover {
+  color: #a5f3fc;
+  background: rgba(6, 182, 212, 0.18);
+}
+
+/* ── 4. Generic Column Styling ──────────────────────────────────── */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.columnTitle {
+  font-family: var(--font-heading);
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--text, #0b2233);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0 6px;
+  border-bottom: 2px solid var(--border-light, #e2e8f0);
+  margin-bottom: 6px;
+  transition: all var(--transition-fast);
+  position: sticky;
+  top: 0;
+  background: var(--surface, #ffffff);
+  z-index: 4;
+}
+
+:global([data-theme="dark"]) .columnTitle {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  background: rgba(11, 31, 44, 0.98);
+}
+
+.columnTitle:hover {
+  opacity: 0.85;
+}
+
+.columnTitleActive {
+  font-weight: 800;
+}
+
+.colEmoji {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ── 5. International Columns Distinct Accent Colors ──────────── */
+/* Asia – Ocean Teal */
+.colAsia .columnTitle {
+  border-bottom-color: #0e9ead;
+  color: #0e9ead;
+}
+.colAsia .itemLink:hover {
+  color: #0e9ead;
+  background: rgba(14, 158, 173, 0.08);
+}
+:global([data-theme="dark"]) .colAsia .itemLink:hover {
+  color: #2ed1e2;
+  background: rgba(14, 158, 173, 0.18);
+}
+
+/* Europe – Champagne Gold */
+.colEurope .columnTitle {
+  border-bottom-color: #d9b56d;
+  color: #996d0c;
+}
+:global([data-theme="dark"]) .colEurope .columnTitle {
+  color: #f5d487;
+}
+.colEurope .itemLink:hover {
+  color: #855c06;
+  background: rgba(217, 181, 109, 0.1);
+}
+:global([data-theme="dark"]) .colEurope .itemLink:hover {
+  color: #fde68a;
+  background: rgba(217, 181, 109, 0.18);
+}
+
+/* Africa – Warm Terracotta */
+.colAfrica .columnTitle {
+  border-bottom-color: #ea580c;
+  color: #c2410c;
+}
+:global([data-theme="dark"]) .colAfrica .columnTitle {
+  color: #fb923c;
+}
+.colAfrica .itemLink:hover {
+  color: #ea580c;
+  background: rgba(234, 88, 12, 0.08);
+}
+:global([data-theme="dark"]) .colAfrica .itemLink:hover {
+  color: #fdba74;
+  background: rgba(234, 88, 12, 0.18);
+}
+
+/* America – Soft Blue */
+.colAmerica .columnTitle {
+  border-bottom-color: #3b82f6;
+  color: #1e40af;
+}
+:global([data-theme="dark"]) .colAmerica .columnTitle {
+  color: #93c5fd;
+}
+.colAmerica .itemLink:hover {
+  color: #2563eb;
+  background: rgba(59, 130, 246, 0.08);
+}
+:global([data-theme="dark"]) .colAmerica .itemLink:hover {
+  color: #bfdbfe;
+  background: rgba(59, 130, 246, 0.18);
+}
+
+/* Pacific – Aqua */
+.colPacific .columnTitle {
+  border-bottom-color: #06b6d4;
+  color: #0e7490;
+}
+:global([data-theme="dark"]) .colPacific .columnTitle {
+  color: #67e8f9;
+}
+.colPacific .itemLink:hover {
+  color: #0891b2;
+  background: rgba(6, 182, 212, 0.08);
+}
+:global([data-theme="dark"]) .colPacific .itemLink:hover {
+  color: #a5f3fc;
+  background: rgba(6, 182, 212, 0.18);
+}
+
+/* Island – Sage Green */
+.colIsland .columnTitle {
+  border-bottom-color: #10b981;
+  color: #047857;
+}
+:global([data-theme="dark"]) .colIsland .columnTitle {
+  color: #6ee7b7;
+}
+.colIsland .itemLink:hover {
+  color: #059669;
+  background: rgba(16, 185, 129, 0.08);
+}
+:global([data-theme="dark"]) .colIsland .itemLink:hover {
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+/* Middle East – Muted Violet */
+.colMiddleEast .columnTitle {
+  border-bottom-color: #8b5cf6;
+  color: #6d28d9;
+}
+:global([data-theme="dark"]) .colMiddleEast .columnTitle {
+  color: #c4b5fd;
+}
+.colMiddleEast .itemLink:hover {
+  color: #7c3aed;
+  background: rgba(139, 92, 246, 0.08);
+}
+:global([data-theme="dark"]) .colMiddleEast .itemLink:hover {
+  color: #ddd6fe;
+  background: rgba(139, 92, 246, 0.18);
+}
+
+/* Cruises – Deep Ocean Blue with Gold Accents */
+.colCruises .columnTitle {
+  border-bottom-color: #0284c7;
+  color: #0369a1;
+}
+:global([data-theme="dark"]) .colCruises .columnTitle {
+  color: #38bdf8;
+}
+.colCruises .itemLink:hover {
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.08);
+}
+:global([data-theme="dark"]) .colCruises .itemLink:hover {
+  color: #bae6fd;
+  background: rgba(2, 132, 199, 0.18);
+}
+
+.cruiseBadge {
+  font-size: 9px;
+  background: rgba(217, 181, 109, 0.2);
+  color: #855c06;
+  border: 1px solid rgba(217, 181, 109, 0.4);
+  padding: 1px 5px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-left: 2px;
+}
+
+:global([data-theme="dark"]) .cruiseBadge {
+  background: rgba(217, 181, 109, 0.25);
+  color: #f5d487;
+  border-color: rgba(217, 181, 109, 0.5);
+}
+
+/* ── 6. Destination Links & Hover Interactions ──────────────────── */
+.itemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.itemLink,
+.stateLink {
+  font-size: 12px;
+  color: var(--text-secondary, #475569);
+  text-decoration: none;
+  line-height: 1.35;
+  padding: 2.5px 5px;
+  border-radius: var(--radius-xs, 5px);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:global([data-theme="dark"]) .itemLink,
+:global([data-theme="dark"]) .stateLink {
+  color: #94a3b8;
+}
+
+.itemLink:hover,
+.stateLink:hover {
+  transform: translateX(3px);
+  text-decoration: none;
+}
+
+/* Active Destination Route Indicator */
+.itemLinkActive,
+.stateLinkActive {
+  color: #996d0c !important;
+  font-weight: 700;
+  background: rgba(217, 181, 109, 0.14) !important;
+  border-left: 2.5px solid var(--gold, #d9b56d);
+  padding-left: 7px !important;
+  transform: translateX(2px);
+}
+
+:global([data-theme="dark"]) .itemLinkActive,
+:global([data-theme="dark"]) .stateLinkActive {
+  color: #f5d487 !important;
+  background: rgba(217, 181, 109, 0.22) !important;
+  border-left-color: #d9b56d;
+}
+
+.activeDot {
+  font-size: 6.5px;
+  color: var(--gold, #d9b56d);
+  flex-shrink: 0;
+}
+
+.emptyText {
+  font-size: 11px;
+  color: var(--muted, #94a3b8);
+  font-style: italic;
+  padding: 2px 5px;
+}
+
+:global([data-theme="dark"]) .emptyText {
+  color: #64748b;
+}
+
+/* ── 7. Bottom Action Footer Bar ────────────────────────────────── */
+.footerBar {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  background: var(--surface-alt, #f8fafc);
+  border-top: 1px solid var(--border-light, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+:global([data-theme="dark"]) .footerBar {
+  background: #071520;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.footerTagline {
+  font-size: 12.5px;
+  color: var(--muted, #64748b);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:global([data-theme="dark"]) .footerTagline {
+  color: #94a3b8;
+}
+
+.footerSparkle {
+  color: var(--gold, #d9b56d);
+  font-size: 1rem;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* ── 8. Skeleton Shimmer State ──────────────────────────────────── */
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: 2fr repeat(8, 1fr);
+  gap: 14px;
+  min-height: 220px;
+}
+
+.skeletonCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeletonHeader {
+  height: 20px;
+  width: 70%;
+  border-radius: 4px;
+  background: var(--border-light, #e2e8f0);
+  position: relative;
+  overflow: hidden;
+}
+
+:global([data-theme="dark"]) .skeletonHeader {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.skeletonLine {
+  height: 14px;
+  width: 85%;
+  border-radius: 4px;
+  background: var(--border-light, #e2e8f0);
+  opacity: 0.6;
+  position: relative;
+  overflow: hidden;
+}
+
+:global([data-theme="dark"]) .skeletonLine {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerAnim 1.6s infinite;
+}
+
+:global([data-theme="light"]) .shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.04) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+@keyframes shimmerAnim {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ── 9. Prefers Reduced Motion ──────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .megaMenuWrapper {
+    animation: none !important;
+  }
+  .itemLink:hover,
+  .stateLink:hover {
+    transform: none !important;
+  }
+  .shimmer {
+    display: none !important;
+  }
+}

@@ -1,0 +1,269 @@
+/* ── Roamy Vibes Luxury Popular Packages (Phase 4C) ───────────────────── */
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+
+/* ── Section Header ───────────────────────────────────────────── */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 8px;
+  animation: fadeInDown 0.6s var(--ease-out);
+}
+
+.sectionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(14, 158, 173, 0.1);
+  color: var(--primary, #0e9ead);
+  border: 1px solid rgba(14, 158, 173, 0.28);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 2.6vw + 0.5rem, 2.4rem);
+  font-weight: 800;
+  color: var(--text, #0b2233);
+  margin: 0 0 10px;
+  letter-spacing: -0.02em;
+}
+
+:global([data-theme="dark"]) .sectionTitle {
+  color: var(--text, #f0f6f9);
+}
+
+.titleAccent {
+  color: var(--teal, #0e9ead);
+  display: inline-block;
+}
+
+:global([data-theme="dark"]) .titleAccent {
+  color: #1cc2d4;
+}
+
+.sectionSubtitle {
+  font-size: clamp(0.95rem, 1vw + 0.4rem, 1.05rem);
+  color: var(--muted, #5a6872);
+  margin: 0 auto;
+  line-height: 1.6;
+  max-width: 680px;
+}
+
+:global([data-theme="dark"]) .sectionSubtitle {
+  color: var(--muted, #829aa8);
+}
+
+.decorativeLine {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal, #0e9ead) 0%, var(--gold, #d9b56d) 100%);
+  border-radius: var(--radius-full);
+  margin: 16px auto 0;
+}
+
+/* ── Category Filter Bar ──────────────────────────────────────── */
+.filterBarWrapper {
+  overflow-x: auto;
+  padding: 8px 4px 14px;
+  margin: 0 -4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.filterBarWrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.filterBarWrapper::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-full);
+}
+
+.filterBar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  min-width: max-content;
+  margin: 0 auto;
+}
+
+.filterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface, #ffffff);
+  border: 1.5px solid var(--border, #e2e8ec);
+  border-radius: var(--radius-full);
+  padding: 8px 18px;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text, #0b2233);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(11, 48, 73, 0.04);
+  transition: all var(--transition-fast);
+}
+
+:global([data-theme="dark"]) .filterBtn {
+  background: var(--surface-elevated, #112a3b);
+  border-color: var(--border, #1a3c52);
+  color: var(--text, #f0f6f9);
+}
+
+.filterBtn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary, #0e9ead);
+  background: var(--surface-hover, #f0ede3);
+  color: var(--primary, #0e9ead);
+  box-shadow: 0 4px 12px rgba(11, 48, 73, 0.08);
+}
+
+:global([data-theme="dark"]) .filterBtn:hover {
+  background: var(--surface-hover, #153449);
+  border-color: var(--primary, #1cc2d4);
+  color: #1cc2d4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.filterBtnActive {
+  background: linear-gradient(135deg, var(--teal, #0e9ead) 0%, #16b8c8 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(14, 158, 173, 0.4) !important;
+  transform: translateY(-1px);
+}
+
+/* ── Packages Grid ────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  animation: fadeInUp 0.5s var(--ease-out);
+}
+
+/* ── Footer & CTA ─────────────────────────────────────────────── */
+.footer {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.viewAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface, #ffffff);
+  border: 1.5px solid var(--border, #cbd5dc);
+  color: var(--text, #0b2233);
+  padding: 12px 28px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(11, 48, 73, 0.06);
+  transition: all var(--transition-normal);
+}
+
+:global([data-theme="dark"]) .viewAllBtn {
+  background: var(--surface-elevated, #112a3b);
+  border-color: var(--border, #1a3c52);
+  color: var(--text, #f0f6f9);
+}
+
+.viewAllBtn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary, #0e9ead);
+  color: var(--primary, #0e9ead);
+  box-shadow: 0 8px 24px rgba(14, 158, 173, 0.2);
+}
+
+:global([data-theme="dark"]) .viewAllBtn:hover {
+  border-color: var(--primary, #1cc2d4);
+  color: #1cc2d4;
+  box-shadow: 0 8px 24px rgba(28, 194, 212, 0.25);
+}
+
+.viewAllArrow {
+  font-size: 1.1rem;
+  transition: transform var(--transition-fast);
+}
+
+.viewAllBtn:hover .viewAllArrow {
+  transform: translateX(4px);
+}
+
+/* ── Keyframe Animations ──────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive Viewports ─────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .filterBar {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .viewAllBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ── Accessibility: Prefers Reduced Motion ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .sectionHeader,
+  .grid,
+  .filterBtn,
+  .viewAllBtn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

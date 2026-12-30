@@ -1,0 +1,15 @@
+.mistWrap {
+  position: relative;
+  height: 46px;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mistLayer {
+  position: absolute;
+  inset: -12px -8%;
+  background: radial-gradient(ellipse at 26% 50%, rgba(14, 158, 173, 0.14), transparent 56%),
+    radial-gradient(ellipse at 74% 50%, rgba(217, 181, 109, 0.12), transparent 56%);
+  filter: blur(18px);
+}
